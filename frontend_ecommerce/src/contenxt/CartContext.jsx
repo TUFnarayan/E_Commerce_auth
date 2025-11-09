@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import axiosClient from "../api/axiosClient";
+import { useAuth } from "./AuthContext";
 
 const CartContext = createContext();
 
@@ -7,12 +8,13 @@ export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
   const [cartId, setCartId] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { user } = useAuth();
 
   
   useEffect(() => {
     const fetchCart = async () => {
       try {
-        const response = await axiosClient.get('/cart');
+        const response = await axiosClient.get('/cart'); // later scope by user
         if (response.data && response.data.length > 0) {
           const latestCart = response.data[0];
           setCartId(latestCart.id);
@@ -28,7 +30,7 @@ export const CartProvider = ({ children }) => {
       }
     };
     fetchCart();
-  }, []);
+  }, [user]);
 
   
   const addToCart = async (product) => {

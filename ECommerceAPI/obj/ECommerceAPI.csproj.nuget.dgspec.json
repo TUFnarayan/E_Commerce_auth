@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\NARAYAN DEVGAN\\OneDrive\\Desktop\\backend_ecommerce\\ECommerceAPI\\ECommerceAPI.csproj": {}
+    "C:\\Users\\NARAYAN DEVGAN\\OneDrive\\Desktop\\E_commerce\\E_Commerce\\ECommerceAPI\\ECommerceAPI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\NARAYAN DEVGAN\\OneDrive\\Desktop\\backend_ecommerce\\ECommerceAPI\\ECommerceAPI.csproj": {
+    "C:\\Users\\NARAYAN DEVGAN\\OneDrive\\Desktop\\E_commerce\\E_Commerce\\ECommerceAPI\\ECommerceAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\NARAYAN DEVGAN\\OneDrive\\Desktop\\backend_ecommerce\\ECommerceAPI\\ECommerceAPI.csproj",
+        "projectUniqueName": "C:\\Users\\NARAYAN DEVGAN\\OneDrive\\Desktop\\E_commerce\\E_Commerce\\ECommerceAPI\\ECommerceAPI.csproj",
         "projectName": "ECommerceAPI",
-        "projectPath": "C:\\Users\\NARAYAN DEVGAN\\OneDrive\\Desktop\\backend_ecommerce\\ECommerceAPI\\ECommerceAPI.csproj",
+        "projectPath": "C:\\Users\\NARAYAN DEVGAN\\OneDrive\\Desktop\\E_commerce\\E_Commerce\\ECommerceAPI\\ECommerceAPI.csproj",
         "packagesPath": "C:\\Users\\NARAYAN DEVGAN\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\NARAYAN DEVGAN\\OneDrive\\Desktop\\backend_ecommerce\\ECommerceAPI\\obj\\",
+        "outputPath": "C:\\Users\\NARAYAN DEVGAN\\OneDrive\\Desktop\\E_commerce\\E_Commerce\\ECommerceAPI\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\NARAYAN DEVGAN\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -48,9 +48,17 @@
               "target": "Package",
               "version": "[12.0.1, )"
             },
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.0.3, )"
+            },
             "FluentValidation.AspNetCore": {
               "target": "Package",
               "version": "[11.3.1, )"
+            },
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[9.0.10, )"
             },
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",

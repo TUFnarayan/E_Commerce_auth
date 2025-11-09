@@ -2,15 +2,17 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
 import { useCart } from "../contenxt/CartContext";
+import { useAuth } from "../contenxt/AuthContext";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { cart, loading } = useCart(); // 🛒 Access cart context
+  const { user, logout } = useAuth();
 
   const totalItems = loading ? 0 : (cart ? cart.reduce((sum, item) => sum + (item.quantity || 0), 0) : 0);
 
   return (
-    <nav className="bg-gradient-to-r from-blue-600 to-purple-700 text-white shadow-md">
+  <nav className="bg-linear-to-r from-blue-600 to-purple-700 text-white shadow-md">
       <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
         {/* Logo */}
         <Link to="/" className="text-2xl font-bold tracking-tight">
@@ -43,6 +45,21 @@ function Navbar() {
           >
             Account
           </Link>
+
+          {user ? (
+            <>
+              <span className="text-sm bg-white/10 px-3 py-1 rounded-full">{user.email}</span>
+              <button
+                onClick={logout}
+                className="text-sm underline hover:text-gray-200"
+              >Logout</button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="hover:text-gray-200 text-sm">Login</Link>
+              <Link to="/signup" className="hover:text-gray-200 text-sm">Signup</Link>
+            </>
+          )}
 
           {/* Cart Icon */}
           <Link
@@ -90,7 +107,7 @@ function Navbar() {
 
       {/* Mobile Dropdown */}
       {isOpen && (
-        <div className="md:hidden bg-gradient-to-r from-blue-700 to-purple-800 px-6 py-3 space-y-3">
+        <div className="md:hidden bg-linear-to-r from-blue-700 to-purple-800 px-6 py-3 space-y-3">
           <Link to="/" className="block hover:text-gray-200">
             Home
           </Link>
@@ -103,6 +120,14 @@ function Navbar() {
           <Link to="/account" className="block hover:text-gray-200">
             Account
           </Link>
+          {user ? (
+            <button onClick={logout} className="block text-left w-full hover:text-gray-200">Logout</button>
+          ) : (
+            <>
+              <Link to="/login" className="block hover:text-gray-200">Login</Link>
+              <Link to="/signup" className="block hover:text-gray-200">Signup</Link>
+            </>
+          )}
         </div>
       )}
     </nav>
